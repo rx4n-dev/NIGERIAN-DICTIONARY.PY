@@ -1,0 +1,62 @@
+
+# YORUBA DICTIONARY
+
+dictionary = {
+    "Omi": "Water",
+    "Ile": "House",
+    "Ounje": "Food",
+    "Iya": "Mother",
+    "Baba": "Father",
+    "Ojo": "Rain",
+    "Oorun": "Sun",
+    "Omo": "Child",
+    "Iwe": "Book",
+    "Igi": "Tree",
+    "Aja": "Dog",
+    "Ologbo": "Cat",
+    "Ore": "Friend",
+    "Owo": "Money",
+    "Ife": "Love",
+    "Oja": "Market",
+    "Oke": "Mountain",
+    "Oko": "Farm",
+    "Eja": "Fish",
+    "Ina": "Fire"
+}
+
+print("================================")
+print("       YORUBA DICTIONARY")
+print("================================")
+
+while True:
+    print("\n1. View all words")
+    print("2. Search for a word")
+    print("3. Exit")
+
+    choice = input("\nEnter your choice: ")
+
+    if choice == "1":
+        print("\n--- ALL YORUBA WORDS ---")
+        for yoruba, english in dictionary.items():
+            print(yoruba, "=", english)
+
+    elif choice == "2":
+        word = input("\nEnter Yoruba or English word: ")
+
+        found = False
+
+        for yoruba, english in dictionary.items():
+            if word.lower() == yoruba.lower() or word.lower() == english.lower():
+                print(yoruba, "means", english)
+                found = True
+                break
+
+        if not found:
+            print("Word not found in dictionary.")
+
+    elif choice == "3":
+        print("\nThank you for using Yoruba Dictionary!")
+        break
+
+    else:
+        print("Invalid choice. Try again.")
