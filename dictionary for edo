@@ -1,0 +1,40 @@
+
+# Edo Dictionary - 20 Words
+
+edo_dictionary = {
+    "Ovbio": "Child",
+    "Ebe": "House",
+    "Ovbokhan": "Man",
+    "Egho": "Money",
+    "Ovbierha": "Woman",
+    "Iye": "Mother",
+    "Baba": "Father",
+    "Omo": "Child",
+    "Uyi": "Friend",
+    "Ewa": "Food",
+    "Ogie": "King",
+    "Edo": "Edo",
+    "Ame": "Water",
+    "Ukhun": "Leg",
+    "Eghae": "Sun",
+    "Ovbokhanmwen": "My husband",
+    "Ivbio": "Children",
+    "Ede": "Day",
+    "Ovbokhan": "Man",
+    "Uhunmwun": "Head"
+}
+
+print("WELCOME TO EDO DICTIONARY")
+print("==========================")
+
+while True:
+    word = input("\nEnter an Edo word (or type 'exit' to quit): ")
+
+    if word.lower() == "exit":
+        print("Thank you for using Edo Dictionary!")
+        break
+
+    if word in edo_dictionary:
+        print("English Meaning:", edo_dictionary[word])
+    else:
+        print("Sorry, word not found in the dictionary.")
