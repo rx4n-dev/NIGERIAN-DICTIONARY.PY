@@ -1,0 +1,83 @@
+import unicodedata
+
+
+def normalize_igbo(text: str) -> str:
+    """Normalize Igbo text and strip diacritics for flexible lookup."""
+    text = text.strip().lower()
+    # Map dotted Igbo vowels and dot-above n to base letters
+    dot_map = str.maketrans({
+        "ị": "i",
+        "ọ": "o",
+        "ụ": "u",
+        "ṅ": "n",
+    })
+    text = text.translate(dot_map)
+    decomposed = unicodedata.normalize("NFD", text)
+    return "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+
+
+IGBO_DICTIONARY = {
+    "mmiri": {"english": "water", "pos": "noun", "example": "Bịa ṅụọ mmiri."},
+    "nri": {"english": "food", "pos": "noun", "example": "Nri dị mma."},
+    "ụlọ": {"english": "house", "pos": "noun", "example": "Ha bi n'ụlọ ukwu."},
+    "ọrụ": {"english": "work", "pos": "noun", "example": "Ọrụ dị mkpa."},
+    "ego": {"english": "money", "pos": "noun", "example": "Ego ole ka ọ bụ?"},
+    "nne": {"english": "mother", "pos": "noun", "example": "Nne m hụrụ m n'anya."},
+    "nna": {"english": "father", "pos": "noun", "example": "Nna m gara ahịa."},
+    "enyi": {"english": "friend", "pos": "noun", "example": "Ọ bụ ezigbo enyi m."},
+    "mmadụ": {"english": "person", "pos": "noun", "example": "Mmadụ niile ha nhatanha."},
+    "ụbọchị": {"english": "day", "pos": "noun", "example": "Taa bụ ụbọchị ọma."},
+    "afọ": {"english": "year", "pos": "noun", "example": "Afọ ọhụrụ abịala."},
+    "oge": {"english": "time", "pos": "noun", "example": "Oge erula."},
+    "ahịa": {"english": "market", "pos": "noun", "example": "Ana m aga ahịa."},
+    "akwụkwọ": {"english": "book / paper", "pos": "noun", "example": "Gụọ akwụkwọ gị."},
+    "obi": {"english": "heart", "pos": "noun", "example": "Obi dị m ụtọ."},
+    "aka": {"english": "hand", "pos": "noun", "example": "Sacha aka gị."},
+    "anya": {"english": "eye", "pos": "noun", "example": "Anya ya dị nkọ."},
+    "okwu": {"english": "word", "pos": "noun", "example": "Okwu ya ziri ezi."},
+    "ndụ": {"english": "life", "pos": "noun", "example": "Ndụ dị ụtọ."},
+    "ọma": {"english": "good", "pos": "adjective", "example": "Ụtụtụ ọma."},
+}
+
+# Build fallback index without diacritics
+NORMALIZED_INDEX = {
+    normalize_igbo(word): word for word in IGBO_DICTIONARY
+}
+
+
+def lookup_igbo(query: str) -> None:
+    cleaned = query.strip().lower()
+    matched_key = cleaned if cleaned in IGBO_DICTIONARY else NORMALIZED_INDEX.get(normalize_igbo(cleaned))
+
+    if not matched_key:
+        print(f"No entry found for '{query}'.")
+        return
+
+    entry = IGBO_DICTIONARY[matched_key]
+    print(f"Word:    {matched_key}")
+    print(f"Meaning: {entry['english']} ({entry['pos']})")
+    print(f"Example: {entry['example']}")
+
+
+def search_english(english_term: str) -> None:
+    term = english_term.strip().lower()
+    matches = [
+        (igbo_word, data)
+        for igbo_word, data in IGBO_DICTIONARY.items()
+        if term in data["english"].lower()
+    ]
+    if not matches:
+        print(f"No Igbo match found for English term '{english_term}'.")
+        return
+
+    for word, data in matches:
+        print(f"{word} -> {data['english']} | Example: {data['example']}")
+
+
+if __name__ == "__main__":
+    print("--- Igbo -> English (with diacritics) ---")
+    lookup_igbo("ụlọ")
+    print("\n--- Igbo -> English (without diacritics) ---")
+    lookup_igbo("ulo")
+    print("\n--- English -> Igbo ---")
+    search_english("water")
