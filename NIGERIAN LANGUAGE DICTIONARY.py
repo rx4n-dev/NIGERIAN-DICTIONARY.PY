@@ -2,7 +2,8 @@
 # ==========================================
 # FIVE NIGERIAN LANGUAGES TRANSLATOR
 # ==========================================
-
+import tkinter as tk
+from tkinter import ttk
 # 20 ENGLISH WORDS AND THEIR TRANSLATIONS
 
 english_words = {
@@ -168,57 +169,67 @@ english_words = {
 }
 
 
-# DISPLAY LANGUAGE OPTIONS
+LANGUAGES = ["Igbo", "Hausa", "Yoruba", "Gbagyi","Edo"]
 
-print("========================================")
-print("   FIVE NIGERIAN LANGUAGES TRANSLATOR")
-print("========================================")
+if language not in LANGUAGES:
+        result_var.set("Please select a 
+language")
+        return
+    if word == "":
+        result_var.set("Please enter a 
+word")
+        return
+    if word in english_words:
+        result_var.set(english_words[word]
+[language])
+    else:
+        result_var.set("Word not found")
 
-print("\nSELECT A LANGUAGE TO TRANSLATE INTO")
+root = tk.Tk()
+root.title("NAIJA TRANSLATIONS")
+root.geometry("450x400")
+root.resizable(False, False)
 
-print("1. Igbo")
-print("2. Hausa")
-print("3. Gbagyi")
-print("4. Edo")
-print("5. Yoruba")
+title_label = tk.Label(root, text="NAIJA 
+TRANSLATIONS",
+font=("Arial", 18, 
+"bold"), fg="darkgreen")
+title_label.pack(pady=20)
 
-# ASK USER TO SELECT A LANGUAGE
+language_var = tk.StringVar(value="Select 
+language")
+language_menu = ttk.Combobox(root, 
+textvariable=language_var,
+values=LANGUAGES, state="readonly",
+                             font=("Arial", 
+12), width=22)
+language_menu.pack(pady=10)
 
-choice = input("\nEnter your choice (1-5): ")
+word_label = tk.Label(root, text="Enter 
+word:", font=("Arial", 11))
+word_label.pack(pady=(10, 0))
+word_entry = tk.Entry(root, font=("Arial", 
+12), width=25, justify="center")
+word_entry.pack(pady=5)
 
-# LANGUAGE SELECTION
+result_var = tk.StringVar(value="")
+result_label = tk.Label(root, 
+textvariable=result_var,
+                        font=("Arial", 14, 
+"bold"), fg="blue")
+result_label.pack(pady=15)
 
-languages = {
-    "1": "Igbo",
-    "2": "Hausa",
-    "3": "Gbagyi",
-    "4": "Edo",
-    "5": "Yoruba"
-}
+translate_button = tk.Button(root, 
+text="Translate", font=("Arial", 12, 
+"bold"),width=15, 
+bg="green", fg="white",
+command=translate)
+translate_button.pack(pady=10)
 
-# CHECK IF THE USER'S CHOICE IS VALID
+root.bind("<Return>", lambda event: 
+translate())
 
-if choice in languages:
+root.mainloop()
+        
 
-    selected_language = languages[choice]
 
-    print("\n========================================")
-    print("TRANSLATION INTO", selected_language.upper())
-    print("========================================")
-
-    # LOAD SELECTED LANGUAGE AND TRANSLATE
-
-    for english, translations in english_words.items():
-
-        print(english, ":", translations[selected_language])
-
-    print("\n========================================")
-    print("TRANSLATION COMPLETED SUCCESSFULLY")
-    print("========================================")
-
-else:
-
-    print("\nINVALID ENTRY!")
-    print("Please enter a valid choice between 1 and 5.")
-
-# PROGRAM ENDS HERE
